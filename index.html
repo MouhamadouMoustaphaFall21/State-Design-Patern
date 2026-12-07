@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bibliothèque Centrale – Ascenseur (State)</title>
+<link rel="stylesheet" href="css/style.css"></head><body>
+<h1>🛗 Bibliothèque Centrale — l’ascenseur (pattern State)</h1>
+<p class="sub">Appuyez sur plusieurs étages, tentez « Fermer » en montée, dépassez la charge limite… puis ajoutez l’état Incendie en direct.</p>
+<div class="grid">
+ <div>
+  <div class="card"><h2>Immeuble en coupe</h2>
+   <div class="immeuble"><div class="etages" id="etages"></div>
+    <div class="bat" id="bat"><div class="inner"><img src="assets/facade.svg" width="760" height="470" alt="Façade de la Bibliothèque Centrale"><div class="puits"><div class="cabine" id="cab"><div class="int">🧍</div><div class="porte g"></div><div class="porte d"></div></div></div></div></div></div>
+<div class="leg">Façade inspirée de la photo (rotonde, ailes blanches, tours vitrées, château d’eau). Ascenseur dans le hall, à droite de l’entrée, près de l’escalier (d’après la vidéo). 4 niveaux : RDC, 1, 2, 3.</div></div>
+ </div>
+ <div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px" id="mid">
+   <div class="card"><h2>Panneau</h2>
+    <div class="aff"><span id="aff">RDC</span><small id="affEtat">Immobile</small></div>
+    <div class="btns" id="btns"></div>
+    <div class="row"><button id="bOuv">◀▶ Ouvrir</button><button id="bFer">▶◀ Fermer</button><button id="bObs">🚶 Obstacle</button></div>
+    <div class="row"><button id="bMnt">🔧 Maintenance</button><button id="bSc" style="background:var(--ac);color:#04121a;font-weight:700">▶ Scénario auto</button><button id="bMute">🔊 Son</button></div>
+    <div class="row" id="rowFeu" hidden><button id="bFeu" style="background:var(--er)">🔥 Incendie</button><button id="bRea">Réarmer</button></div>
+    <h2 style="margin-top:12px">Charge : <span id="kg">0</span> kg (limite 630)</h2>
+    <div class="jauge"><i id="jf"></i></div>
+    <input type="range" id="sl" min="0" max="900" value="0">
+    <h2 style="margin-top:12px">Vitesse : <span id="vit">1×</span></h2><input type="range" id="sv" min="0.5" max="3" step="0.5" value="1">
+   </div>
+   <div class="card"><h2>Diagramme d’états (vivant)</h2>
+    <div class="chips" id="chips"></div><div class="trans" id="trans"></div>
+    <h2 style="margin-top:12px">Console</h2><div id="log"></div></div>
+  </div>
+  <div class="card"><h2>Matrice états × événements (se remplit quand on teste)</h2><div style="overflow-x:auto"><table id="mat"></table></div><p class="leg">✖ sans effet · ✔ pris en compte · ⟶ transition. Chaque case correspond à une méthode d’une classe d’état.</p></div>
+  <div class="card"><h2>Code affiché</h2>
+   <div class="tabs"><button id="tSans">❌ Sans State</button><button id="tAvec" class="on">✅ Avec State</button></div>
+   <pre id="code"></pre><p class="leg">⚖️ Limites du pattern : une classe par état (ici 7), donc plus de fichiers à lire. À éviter pour 2 ou 3 états simples ; à choisir quand les règles de transition se multiplient.</p>
+   <button class="big" id="bAdd">➕ Ajouter l’état « Incendie » en direct (Open/Closed)</button>
+  </div>
+ </div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/ui/console.js"></script>
+<script src="js/ui/son.js"></script>
+<script src="js/core/Etat.js"></script>
+<script src="js/etats/Immobile.js"></script>
+<script src="js/etats/Mouvement.js"></script>
+<script src="js/etats/PortesOuvertes.js"></script>
+<script src="js/etats/PortesFermees.js"></script>
+<script src="js/etats/Surcharge.js"></script>
+<script src="js/etats/HorsService.js"></script>
+<script src="js/etats/Incendie.js"></script>
+<script src="js/core/registre.js"></script>
+<script src="js/core/Ascenseur.js"></script>
+<script src="js/core/envoyer.js"></script>
+<script src="js/ui/matrice.js"></script>
+<script src="js/ui/chips.js"></script>
+<script src="js/ui/codeAffiche.js"></script>
+<script src="js/ui/incendie.js"></script>
+<script src="js/ui/controles.js"></script>
+<script src="js/main.js"></script></body></html>
